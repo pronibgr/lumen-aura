@@ -1,64 +1,90 @@
-# 🌐 lumen aura
+<p align="center">
+  <img src="Assets/aura.png" alt="lumen aura logo" width="128">
+</p>
 
-> universal cross-platform VPN client built with **Avalonia UI** and **.NET**. unifies legacy tunnels and modern anti-censorship protocols into a single, cohesive interface.
+<h1 align="center">lumen aura</h1>
 
----
+<p align="center">a cross-platform vpn client for modern tunnels, anti-censorship protocols and flexible routing.</p>
 
-## ⚡ about
-
-lumen aura tackles routing tool fragmentation by combining classic corporate tunnels and next-gen proxies into a single responsive client.
-
-* 🎯 **platform focus:** actively targeting **Linux** and **Android**. a native Windows build is in progress and will follow in upcoming releases.
-* 📦 **packaging:** ready for manual builds on Linux, with an official **AUR** package arriving soon.
-* ⚙️ **deep tuning:** flexible configuration engine with routing rules, split-tunneling, and low-level core parameter controls.
-
----
-
-## 🧪 platform compatibility
-
-| Platform / Distro | Status | Stability | Notes |
-| :--- | :---: | :---: | :--- |
-| **CachyOS** | 🟢 working | ⭐⭐⭐⭐⭐ **flawless** | native execution, lowest latency, best overall performance |
-| **Arch Linux** | 🟢 working | ⭐⭐⭐⭐⭐ **great** | fully supported dependencies, AUR package in progress |
-| **Fedora** | 🟢 working | ⭐⭐⭐⭐⭐ **great** | solid stability on current .NET runtime and Wayland / X11 |
-| **Linux Mint** | 🟡 working | ⭐⭐⭐ | functional, but older system libraries may need attention |
-| **Android** | 🟢 supported | ⭐⭐⭐⭐ | tailored `SingleView` UI optimized for touch screens |
-| **Windows** | 🟠 experimental | ⭐⭐ | compiles cleanly, but platform-specific routing logic is WIP |
-
-> ℹ️ *note on Windows:* builds fine under `win-x64`, but active development is centered on unix-like systems. virtual adapter and routing integrations still need fine-tuning.
+<p align="center">
+  <a href="https://github.com/pronibgr/lumen-aura/releases/latest">download</a> ·
+  <a href="https://github.com/pronibgr/lumen-aura/issues">issues</a> ·
+  <a href="LICENSE">license</a>
+</p>
 
 ---
 
-## 🛡️ supported protocols & technologies
+## ✨ features
 
-designed as an all-in-one client handling modern censorship bypass and enterprise tunnels:
+- one clean interface for desktop and android
+- split tunneling and application routing
+- subscriptions, server groups and manual node configuration
+- logs, connection diagnostics and system proxy integration
+- support for modern anti-censorship and classic vpn protocols
 
-### next-gen / anti-censorship
-* **VLESS** (**REALITY**, **Vision**)
-* **AmneziaWG** (**2.0-3.0**)
-* **Hysteria 2**
-* **TUIC v5**
-* **Shadowsocks 2022**
-* **ShadowTLS**
-* **NaiveProxy**
-* **VMess**
-* **Trojan**
+## 🛡️ supported protocols
 
-### classic & enterprise VPN
-* **WireGuard**
-* **OpenVPN**
-* **IKEv2 / IPsec**
-* **SSTP**
-* **SoftEther**
-* *...and other standard config formats.*
+### modern and anti-censorship
 
----
+**vless** (reality, vision), **amneziawg**, **hysteria 2**, **tuic v5**, **shadowsocks 2022**, **shadowtls**, **naiveproxy**, **vmess** and **trojan**.
 
-## 🚀 installation & build
+### classic vpn
 
-### Arch Linux / CachyOS (AUR)
-> *coming soon to AUR:*
+**wireguard**, **openvpn**, **ikev2 / ipsec**, **sstp** and **softether**.
+
+## 📦 downloads
+
+get the latest release from the [releases page](https://github.com/pronibgr/lumen-aura/releases/latest).
+
+| platform | package | notes |
+| --- | --- | --- |
+| windows | `lumen-aura-win-x64.zip` | portable self-contained build |
+| linux | `lumen-aura-linux-x64.tar.gz` | portable self-contained build |
+| android | `lumen-aura-android.apk` | arm64-v8a and x86_64 |
+
+## 🚀 quick start
+
+### windows
+
+download and unpack the windows archive, then run `aura.exe`.
+
+### linux
+
+download and unpack the linux archive, then run:
+
 ```bash
-yay -S lumen-aura
-# or
-paru -S lumen-aura
+chmod +x aura
+./aura
+```
+
+for arch-based distributions, an aur package is also included in the repository under `aur/`.
+
+### android
+
+download the apk, install it on android 8.0 or newer, and allow the vpn connection when prompted.
+
+## 🧰 build from source
+
+requires **.net 10 sdk**.
+
+```bash
+dotnet restore
+dotnet build -c release
+```
+
+desktop publish examples:
+
+```bash
+dotnet publish aura.csproj -c release -r win-x64 --self-contained true
+dotnet publish aura.csproj -c release -r linux-x64 --self-contained true
+```
+
+android:
+
+```bash
+dotnet publish Android/aura.Android.csproj -c release -f net10.0-android
+```
+
+## 📄 license
+
+see [license](LICENSE).

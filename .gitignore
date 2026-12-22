@@ -25,3 +25,6 @@ aur/*.tar.zst
 # OS artifacts
 *.DS_Store
 Thumbs.db
+
+# Local release staging
+work/
